@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="build" content="20261123-as">
+<meta name="build" content="20261130-b">
 <link rel="preconnect" href="https://www.youtube-nocookie.com">
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="dns-prefetch" href="https://www.google.com">
@@ -28,6 +28,21 @@
 <title>Jéssica Mendes | UGC Creator em São Paulo</title>
 <link id="faviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23eeaabd'/%3E%3Ctext x='32' y='48' font-size='44' font-weight='700' font-family='Lora,Georgia,serif' text-anchor='middle' fill='%236b4332'%3EJ%3C/text%3E%3C/svg%3E">
 <meta name="description" content="UGC Creator em São Paulo: vídeos e fotos com jeito de vida real para marcas e negócios. Veja o portfólio e peça um orçamento.">
+  <link rel="canonical" href="https://jessicavisualugc.github.io/portfolio/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jéssica Mendes">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Jéssica Mendes | UGC Creator em São Paulo">
+  <meta property="og:description" content="UGC Creator em São Paulo: vídeos e fotos com jeito de vida real para marcas e negócios. Veja o portfólio e peça um orçamento.">
+  <meta property="og:url" content="https://jessicavisualugc.github.io/portfolio/">
+  <meta property="og:image" content="https://jessicavisualugc.github.io/portfolio/og-capa.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jéssica Mendes, UGC Creator, sorrindo ao lado de caixas de produtos">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Jéssica Mendes | UGC Creator em São Paulo">
+  <meta name="twitter:description" content="UGC Creator em São Paulo: vídeos e fotos com jeito de vida real para marcas e negócios. Veja o portfólio e peça um orçamento.">
+  <meta name="twitter:image" content="https://jessicavisualugc.github.io/portfolio/og-capa.jpg">
 <meta name="theme-color" content="#eef2fa">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1053,6 +1068,17 @@
 .contato-topo .contato-foto{ margin:0; flex:none; }
 .contato-topo .etiqueta{ margin:0; }
 @media (max-width:640px){ .contato-topo{ gap:14px; margin-bottom:18px; } }
+/* Localizacao: capa (ao lado de UGC Creator) e rodape */
+.hero-kicker{ display:flex; align-items:center; flex-wrap:wrap; gap:8px 16px; }
+.hero-local{ display:inline-flex; align-items:center; gap:6px; padding-left:16px; border-left:1px solid rgba(107,67,50,.3); color:#6b4332; font-size:.74rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; line-height:1.3; }
+.hero-local svg{ width:16px; height:16px; flex:none; color:#5f80c8; }
+@media (max-width:420px){ .hero-local{ padding-left:12px; font-size:.7rem; } }
+footer .rodape-local{ margin:26px 0 0; font-size:.8rem; letter-spacing:.06em; color:rgba(255,255,255,.85); }
+footer .rodape-local + .ano{ margin-top:12px; }
+/* Celulares muito pequenos (320px): o botao do menu nao pode ficar cortado */
+@media (max-width:340px){ .nav-logo{ font-size:1.2rem; padding-right:4px; } .nav-actions{ gap:6px; } .nav-toggle{ padding-left:8px; } }
+/* Titulo do carrossel sem texto nao aparece para leitores de tela */
+.nicho-titulo:empty{ display:none; }
 </style>
 </head>
 <body>
@@ -1090,7 +1116,7 @@
         <div class="hero-painel">
           <svg class="estrela" style="top:34px;right:34px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M12 1c.6 5.6 5.4 10.4 11 11-5.6.6-10.4 5.4-11 11-.6-5.6-5.4-10.4-11-11 5.6-.6 10.4-5.4 11-11z"/></svg>
           <svg class="estrela" style="bottom:46px;right:70px;width:22px;height:22px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 1c.6 5.6 5.4 10.4 11 11-5.6.6-10.4 5.4-11 11-.6-5.6-5.4-10.4-11-11 5.6-.6 10.4-5.4 11-11z"/></svg>
-          <p class="hero-kicker"><span class="pill">UGC Creator</span></p>
+          <p class="hero-kicker"><span class="pill">UGC Creator</span><span class="hero-local"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><span data-i18n="hero_local">Embu das Artes, SP</span></span></p>
           <h1><span><span class="letra-j">J</span>éssica</span><span>Mendes</span></h1>
           <p class="hero-valor" data-i18n="hero_valor">UGC que parece vida real, para marcas e negócios que querem vender com naturalidade.</p>
           <p class="hero-frase hero-nichos" data-i18n="hero_frase"><span>Moda</span><span>Saúde &amp; bem-estar</span><span>Gastronomia</span><i class="quebra"></i><span>Casa &amp; Deco</span><span>Beleza</span><span>Experiências</span></p>
@@ -1124,7 +1150,7 @@
           <h2 class="etiqueta etiqueta-sobre" data-i18n="sobre_etiqueta">Sobre mim</h2>
           <div class="sobre-cartao">
           <p class="sobre-lead" data-i18n="sobre_lead"><span class="lead-l1">Oie,</span><span class="lead-l2">eu sou a <span class="letra-j">J</span>ess!</span></p>
-          <p data-i18n="sobre_p1">Sou de São Paulo e, há mais de <strong>10 anos</strong>, estou em sets de gravação no audiovisual como <strong>maquiadora e produtora</strong>. Hoje uso esse olhar para criar <strong>UGC que parece vida real</strong>: natural, bonito e sem exageros, mostrando o produto do jeito que aparece no dia a dia.</p>
+          <p data-i18n="sobre_p1">Sou de Embu das Artes, em São Paulo, e há mais de <strong>10 anos</strong> estou em sets de gravação no audiovisual como <strong>maquiadora e produtora</strong>. Hoje uso esse olhar para criar <strong>UGC que parece vida real</strong>: natural, bonito e sem exageros, mostrando o produto do jeito que aparece no dia a dia.</p>
           <p data-i18n="sobre_p2">Gravo em casa e também na <strong>chácara da minha família</strong>, o que me dá cenários diferentes para cada produto. Crio vídeos autênticos para a sua marca, produto ou negócio, daqueles que passam confiança e dão vontade de comprar.</p>
           <a class="sobre-cta" href="#contato" data-i18n="sobre_cta">Quero contratar →</a>
           </div>
@@ -1266,6 +1292,7 @@
           <a href="https://instagram.com/jessicavisual.ugc" target="_blank" rel="noopener">Instagram</a>
         </div>
       </div>
+      <p class="rodape-local"><span data-i18n="footer_local">Embu das Artes, São Paulo</span></p>
       <p class="ano" data-i18n="footer_ano">© <span id="anoAtual"></span> Jéssica Mendes. Todos os direitos reservados.</p>
     </div>
   </footer>
@@ -1445,7 +1472,7 @@
       sobre_titulo: 'Sobre <span class="script">mim</span>',
       sobre_etiqueta: "Sobre mim",
       sobre_lead: "<span class='lead-l1'>Oie,</span><span class='lead-l2'>eu sou a <span class='letra-j'>J</span>ess!</span>",
-      sobre_p1: "Sou de São Paulo e, há mais de <strong>10 anos</strong>, estou em sets de gravação no audiovisual como <strong>maquiadora e produtora</strong>. Hoje uso esse olhar para criar <strong>UGC que parece vida real</strong>: natural, bonito e sem exageros, mostrando o produto do jeito que aparece no dia a dia.",
+      sobre_p1: "Sou de Embu das Artes, em São Paulo, e há mais de <strong>10 anos</strong> estou em sets de gravação no audiovisual como <strong>maquiadora e produtora</strong>. Hoje uso esse olhar para criar <strong>UGC que parece vida real</strong>: natural, bonito e sem exageros, mostrando o produto do jeito que aparece no dia a dia.",
       sobre_p2: "Gravo em casa e também na <strong>chácara da minha família</strong>, o que me dá cenários diferentes para cada produto. Crio vídeos autênticos para a sua marca, produto ou negócio, daqueles que passam confiança e dão vontade de comprar.",
       sobre_tag1: "Maquiadora e produtora",
       sobre_tag2: "São Paulo · Brasil",
@@ -1484,6 +1511,7 @@
       confirmacao: "Prontinho! Abri o WhatsApp com a sua mensagem pronta. É só enviar que eu respondo em até 24h.",
       footer_email: "E-mail",
       footer_ano: '© <span id="anoAtual"></span> Jéssica Mendes. Todos os direitos reservados.',
+      hero_local: "Embu das Artes, SP", footer_local: "Embu das Artes, São Paulo",
       captura_fechar_aria: "Fechar",
       captura_etiqueta: "Vamos conversar?",
       captura_titulo: "Qual é a sua ideia?",
@@ -1509,7 +1537,7 @@
       sobre_titulo: 'About <span class="script">me</span>',
       sobre_etiqueta: "About me",
       sobre_lead: "<span class='lead-l1'>Hi,</span><span class='lead-l2'>I am <span class='letra-j'>J</span>ess!</span>",
-      sobre_p1: "I am from São Paulo and, for more than <strong>10 years</strong>, I have been on filming sets in audiovisual production as a <strong>makeup artist and producer</strong>. Today I use that eye to create <strong>UGC that feels like real life</strong>: natural, beautiful and never over the top, showing the product the way it shows up in everyday life.",
+      sobre_p1: "I am from Embu das Artes, in São Paulo, and for more than <strong>10 years</strong> I have been on filming sets in audiovisual production as a <strong>makeup artist and producer</strong>. Today I use that eye to create <strong>UGC that feels like real life</strong>: natural, beautiful and never over the top, showing the product the way it shows up in everyday life.",
       sobre_p2: "I shoot at home and also at my <strong>family's country house</strong>, which gives me different settings for each product. I create authentic videos for your brand, product or business, the kind that build trust and make people want to buy.",
       sobre_tag1: "Makeup artist and producer",
       sobre_tag2: "São Paulo · Brazil",
@@ -1548,6 +1576,7 @@
       confirmacao: "All set! I opened WhatsApp with your message ready. Just send it and I reply within 24h.",
       footer_email: "Email",
       footer_ano: '© <span id="anoAtual"></span> Jéssica Mendes. All rights reserved.',
+      hero_local: "Embu das Artes, SP", footer_local: "Embu das Artes, São Paulo, Brazil",
       captura_fechar_aria: "Close",
       captura_etiqueta: "Let's talk?",
       captura_titulo: "What is your idea?",
@@ -2085,6 +2114,8 @@
       if(dic[k] !== undefined) el.setAttribute("placeholder", dic[k]);
     });
     document.documentElement.lang = idiomaAtual === "pt" ? "pt-BR" : "en";
+    document.title = idiomaAtual === "pt" ? "Jéssica Mendes | UGC Creator em São Paulo" : "Jéssica Mendes | UGC Creator in São Paulo";
+    const metaDesc = document.querySelector('meta[name="description"]'); if(metaDesc) metaDesc.setAttribute("content", idiomaAtual === "pt" ? "UGC Creator em São Paulo: vídeos e fotos com jeito de vida real para marcas e negócios. Veja o portfólio e peça um orçamento." : "UGC Creator in São Paulo: real-life style videos and photos for brands and businesses. See the portfolio and request a quote.");
   }
 
   function atualizarBotoesIdioma(){
