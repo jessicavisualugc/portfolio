@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="build" content="20261130-d">
+<meta name="build" content="20261130-f">
 <link rel="preconnect" href="https://www.youtube-nocookie.com">
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="dns-prefetch" href="https://www.google.com">
@@ -1046,7 +1046,7 @@
 .servicos-cta-wrap .sobre-cta{ margin-top:0; padding:17px 40px; background:#6b4332; border-color:#6b4332; color:#fdf5f7; font-size:.98rem; box-shadow:0 10px 24px rgba(107,67,50,.28); transition:background .2s, transform .2s, box-shadow .2s; }
 .servicos-cta-wrap .sobre-cta:hover, .servicos-cta-wrap .sobre-cta:focus-visible{ background:#4e3023; border-color:#4e3023; color:#fdf5f7; transform:translateY(-2px); box-shadow:0 14px 28px rgba(107,67,50,.34); }
 @media (max-width:640px){ .servicos-cta-wrap .sobre-cta{ padding:16px 32px; font-size:.92rem; } }
-/* Botao "Quero contratar" do Sobre mim: cheio, em azul, para nao pesar so no marrom */
+/* Botao "Fale comigo" do Sobre mim: cheio, em azul, para nao pesar so no marrom */
 #sobre .sobre-cta{ background:#3d5c9c; border-color:#3d5c9c; color:#fdf5f7; box-shadow:0 10px 22px rgba(61,92,156,.26); transition:background .2s, transform .2s, box-shadow .2s; }
 #sobre .sobre-cta:hover, #sobre .sobre-cta:focus-visible{ background:#2f4a82; border-color:#2f4a82; color:#fdf5f7; transform:translateY(-2px); box-shadow:0 14px 26px rgba(61,92,156,.34); }
 /* Contato no celular: o icone fica azul ao tocar */
@@ -1079,6 +1079,9 @@ footer .rodape-local + .ano{ margin-top:12px; }
 @media (max-width:340px){ .nav-logo{ font-size:1.2rem; padding-right:4px; } .nav-actions{ gap:6px; } .nav-toggle{ padding-left:8px; } }
 /* Titulo do carrossel sem texto nao aparece para leitores de tela */
 .nicho-titulo:empty{ display:none; }
+/* Botao "Fale comigo" do Sobre mim: balao de conversa antes do texto (desenhado em CSS para nao sumir na troca de idioma) */
+#sobre .sobre-cta{ display:inline-flex; align-items:center; gap:10px; }
+#sobre .sobre-cta::before{ content:""; flex:none; width:19px; height:19px; background:currentColor; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12Z'/%3E%3C/svg%3E") no-repeat center / contain; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12Z'/%3E%3C/svg%3E") no-repeat center / contain; }
 </style>
 </head>
 <body>
@@ -1152,7 +1155,7 @@ footer .rodape-local + .ano{ margin-top:12px; }
           <p class="sobre-lead" data-i18n="sobre_lead"><span class="lead-l1">Oie,</span><span class="lead-l2">eu sou a <span class="letra-j">J</span>ess!</span></p>
           <p data-i18n="sobre_p1">Sou de Embu das Artes, em São Paulo, e há mais de <strong>10 anos</strong> estou em sets de gravação no audiovisual como <strong>maquiadora e produtora</strong>. Hoje uso esse olhar para criar <strong>UGC que parece vida real</strong>: natural, bonito e sem exageros, mostrando o produto do jeito que aparece no dia a dia.</p>
           <p data-i18n="sobre_p2">Gravo em casa e também na <strong>chácara da minha família</strong>, o que me dá cenários diferentes para cada produto. Se você tem uma loja ou um espaço, também posso <strong>gravar aí</strong>, mostrando o seu negócio do jeito que ele é. Crio vídeos autênticos, daqueles que passam confiança e dão vontade de comprar.</p>
-          <a class="sobre-cta" href="#contato" data-i18n="sobre_cta">Quero contratar →</a>
+          <a class="sobre-cta" href="#contato" data-i18n="sobre_cta">Fale comigo →</a>
           </div>
         </div>
       </div>
@@ -1480,7 +1483,7 @@ footer .rodape-local + .ano{ margin-top:12px; }
       promessa1: "Roteiro aprovado por você antes de gravar",
       promessa2: "Uma rodada de ajustes inclusa no pacote",
       promessa3: "Conteúdo pronto em até 72 horas úteis após a aprovação",
-      sobre_cta: "Quero contratar →",
+      sobre_cta: "Fale comigo →",
       ver_mais: "Ver mais vídeos",
       servicos_cta: "Pedir orçamento →",
       destaques_sub: "Vídeos que mostram o meu jeito de criar: natural, com cara de vida real.",
@@ -1545,7 +1548,7 @@ footer .rodape-local + .ano{ margin-top:12px; }
       promessa1: "Script approved by you before filming",
       promessa2: "One round of revisions included in the package",
       promessa3: "Content ready within 72 business hours after approval",
-      sobre_cta: "I want to hire you →",
+      sobre_cta: "Talk to me →",
       ver_mais: "See more videos",
       servicos_cta: "Request a quote →",
       destaques_sub: "Videos that show my way of creating: natural, with a real-life feel.",
