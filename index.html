@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="build" content="20261130-f">
+<meta name="build" content="20261202-y">
 <link rel="preconnect" href="https://www.youtube-nocookie.com">
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="dns-prefetch" href="https://www.google.com">
@@ -1082,6 +1082,54 @@ footer .rodape-local + .ano{ margin-top:12px; }
 /* Botao "Fale comigo" do Sobre mim: balao de conversa antes do texto (desenhado em CSS para nao sumir na troca de idioma) */
 #sobre .sobre-cta{ display:inline-flex; align-items:center; gap:10px; }
 #sobre .sobre-cta::before{ content:""; flex:none; width:19px; height:19px; background:currentColor; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12Z'/%3E%3C/svg%3E") no-repeat center / contain; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12Z'/%3E%3C/svg%3E") no-repeat center / contain; }
+/* Sobre mim: foto nova (camisa listrada). O fundo deixa de ser listrado para nao competir com a camisa */
+.polaroid img.foto-sobre-inteira{ aspect-ratio: 4 / 5; object-position: 58% 30%; }
+/* Sobre mim: bloco liso rosa atras da foto, para a camisa listrada nao encostar nas listras do fundo */
+.sobre-grid .polaroid.moldura-capa::before{ display:block; content:""; position:absolute; inset:0; transform:translate(16px,16px); background:#f6d3df; border-radius:22px; z-index:0; }
+.sobre-grid .polaroid.moldura-capa{ position:relative; }
+.polaroid img.foto-sobre-inteira{ object-position:50% 40%; }
+/* Sobre mim: foto maior no computador */
+@media (min-width:901px){
+  .sobre-grid{ grid-template-columns: 1fr 1.02fr; gap:64px; }
+  .sobre-grid .polaroid.moldura-capa{ width:min(100%, 470px); margin-right:16px; }
+}
+@media (max-width:900px){
+  .sobre-grid .polaroid.moldura-capa{ width:min(84%, 340px); margin-right:auto; }
+}
+/* Sobre mim: o bloco rosa vira um brilho suave em volta da foto (rosa mais claro que o da capa e o das listras) */
+.sobre-grid .polaroid.moldura-capa::before{ inset:-18px; transform:none; background:#f2d9e4; border-radius:40px; filter:blur(16px); opacity:.95; }
+@media (max-width:900px){ .sobre-grid .polaroid.moldura-capa::before{ inset:-12px; filter:blur(12px); border-radius:32px; } }
+/* Capa: a foto flutua sobre o fundo rosa, com brilho marrom EM VOLTA dela (fora da imagem) */
+.hero-foto-area.listrado{ background:#fdf5f7; }
+.hero-foto-area .polaroid.moldura-capa{ inset:20px 18px 24px 18px; border-radius:24px; box-shadow:0 0 38px 8px rgba(122,74,52,.50), 0 0 90px 20px rgba(122,74,52,.26); }
+.hero-foto-area .polaroid.moldura-capa img{ border-radius:24px; }
+@media (min-width:901px){
+  .hero-foto-area .polaroid.moldura-capa{ inset:40px 40px 40px 34px; border-radius:30px; box-shadow:0 0 50px 10px rgba(122,74,52,.50), 0 0 120px 26px rgba(122,74,52,.26); }
+  .hero-foto-area .polaroid.moldura-capa img{ border-radius:30px; }
+}
+/* Capa: brilho marrom mais rente a foto, quase uma linha de luz (menos espaco entre o marrom e a foto) */
+.hero-foto-area .polaroid.moldura-capa{ box-shadow:0 0 0 2px rgba(122,74,52,.55), 0 0 14px 3px rgba(122,74,52,.50), 0 0 38px 8px rgba(122,74,52,.22); }
+@media (min-width:901px){
+  .hero-foto-area .polaroid.moldura-capa{ box-shadow:0 0 0 2px rgba(122,74,52,.55), 0 0 18px 4px rgba(122,74,52,.50), 0 0 48px 10px rgba(122,74,52,.22); }
+}
+/* Capa: so a luzinha em volta da foto, sem a linha (mesma ideia do Sobre mim) */
+.hero-foto-area .polaroid.moldura-capa{ box-shadow:0 0 20px 4px rgba(122,74,52,.42), 0 0 52px 12px rgba(122,74,52,.20); }
+@media (min-width:901px){
+  .hero-foto-area .polaroid.moldura-capa{ box-shadow:0 0 26px 6px rgba(122,74,52,.42), 0 0 70px 16px rgba(122,74,52,.20); }
+}
+/* Capa: o brilho nao pode ser cortado pela borda da area da foto (era isso que parecia uma linha separando) */
+.hero-foto-area{ overflow:visible !important; }
+.hero{ overflow-x:clip; }
+/* Capa: frase um pouco maior e mais firme */
+.hero-painel .hero-valor{ font-size:clamp(1.3rem, 2.05vw, 1.72rem); line-height:1.28; font-weight:700; max-width:23em; }
+/* Capa: "vida real" em azul, para a promessa se separar do nome */
+.hero-painel .hero-valor .destaque-azul{ color:#3d5c9c; font-weight:800; }
+/* Barra do topo: icone do Instagram */
+.nav-insta{ display:inline-flex; align-items:center; justify-content:center; align-self:center; width:38px; height:38px; margin-right:6px; border-radius:50%; color:#6b4332; transition:background .2s, color .2s; -webkit-tap-highlight-color:transparent; }
+.nav-insta svg{ width:22px; height:22px; }
+.nav-insta:hover, .nav-insta:focus-visible, .nav-insta:active{ background:#3d5c9c; color:#fff; }
+@media (max-width:900px){ .nav-insta{ width:34px; height:34px; margin-right:0; } .nav-insta svg{ width:20px; height:20px; } }
+@media (max-width:340px){ .nav-logo{ font-size:1.05rem; } .nav-insta{ width:30px; height:30px; } .nav-actions{ gap:4px; } }
 </style>
 </head>
 <body>
@@ -1100,6 +1148,7 @@ footer .rodape-local + .ano{ margin-top:12px; }
         </ul>
       </nav>
       <div class="nav-actions">
+        <a class="nav-insta" href="https://instagram.com/jessicavisual.ugc" target="_blank" rel="noopener" aria-label="Instagram" title="@jessicavisual.ugc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.7" fill="currentColor"/></svg></a>
         <div class="lang-toggle" id="langToggle" role="group" aria-label="Idioma do site / Site language">
           <button type="button" class="lang-btn ativo" data-lang="pt" aria-pressed="true">PT</button>
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
@@ -1121,7 +1170,7 @@ footer .rodape-local + .ano{ margin-top:12px; }
           <svg class="estrela" style="bottom:46px;right:70px;width:22px;height:22px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 1c.6 5.6 5.4 10.4 11 11-5.6.6-10.4 5.4-11 11-.6-5.6-5.4-10.4-11-11 5.6-.6 10.4-5.4 11-11z"/></svg>
           <p class="hero-kicker"><span class="pill">UGC Creator</span><span class="hero-local"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><span data-i18n="hero_local">Embu das Artes, SP</span></span></p>
           <h1><span><span class="letra-j">J</span>éssica</span><span>Mendes</span></h1>
-          <p class="hero-valor" data-i18n="hero_valor">UGC que parece vida real, para marcas e negócios que querem vender com naturalidade.</p>
+          <p class="hero-valor" data-i18n="hero_valor">UGC que parece <span class="destaque-azul">vida real</span>, para marcas e negócios que querem vender com naturalidade.</p>
           <p class="hero-frase hero-nichos" data-i18n="hero_frase"><span>Moda</span><span>Saúde &amp; bem-estar</span><span>Gastronomia</span><i class="quebra"></i><span>Casa &amp; Deco</span><span>Beleza</span><span>Experiências</span></p>
           <div class="hero-botoes">
             <a class="botao botao-primario" href="https://wa.me/5511989794275?text=Ol%C3%A1!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener" data-i18n="hero_botao_falar">Vamos conversar?</a>
@@ -1147,7 +1196,7 @@ footer .rodape-local + .ano{ margin-top:12px; }
       <svg class="estrela azul" style="top:46px;right:8%;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 1c.6 5.6 5.4 10.4 11 11-5.6.6-10.4 5.4-11 11-.6-5.6-5.4-10.4-11-11 5.6-.6 10.4-5.4 11-11z"/></svg>
       <div class="container sobre-grid">
         <figure class="polaroid moldura-capa reveal" style="margin:0 auto;">
-          <img class="foto-sobre-inteira" src="public/foto-capa.jpg" alt="Jéssica Mendes sorrindo" data-i18n-alt="sobre_foto_alt" loading="lazy">
+          <img class="foto-sobre-inteira" src="public/foto-sobre-8.jpg" alt="Jéssica Mendes sorrindo" data-i18n-alt="sobre_foto_alt" loading="lazy">
         </figure>
         <div class="sobre-texto reveal">
           <h2 class="etiqueta etiqueta-sobre" data-i18n="sobre_etiqueta">Sobre mim</h2>
@@ -1247,7 +1296,7 @@ footer .rodape-local + .ano{ margin-top:12px; }
       <div class="container contato-grid">
         <div class="reveal">
           <div class="contato-topo">
-            <img class="contato-foto" src="public/foto-contato-4.jpg" alt="Jéssica Mendes sorrindo" data-i18n-alt="contato_foto_alt" width="400" height="400" loading="lazy">
+            <img class="contato-foto" src="public/foto-contato-5.jpg" alt="Jéssica Mendes sorrindo" data-i18n-alt="contato_foto_alt" width="400" height="400" loading="lazy">
             <p class="etiqueta" data-i18n="nav_contato">Contato</p>
           </div>
           <h2 class="contato-titulo" data-i18n="contato_titulo">Bora criar algo <em><span class='letra-j-min'>j</span>untos</em>?</h2>
@@ -1335,6 +1384,7 @@ footer .rodape-local + .ano{ margin-top:12px; }
         { marca: "Aurora", nicho: "moda", novo: false, produto: "Camisetas", video: "MH7tBeV1RjA", capa: "https://i.ytimg.com/vi/MH7tBeV1RjA/oar2.jpg" },
         { marca: "Soldiers", nicho: "bemestar", novo: false, produto: "Creatina", video: "29DeDnda3C4", capa: "https://i.ytimg.com/vi/29DeDnda3C4/oar3.jpg" },
         { marca: "True Source", nicho: "bemestar", novo: false, produto: "Colágeno", video: "34-Ib0X9jdY", capa: "https://i.ytimg.com/vi/34-Ib0X9jdY/oardefault.jpg" },
+        { marca: "Homeo Ervas", nicho: "bemestar", novo: false, produto: "Saúde não espera", video: "92ac83sdbZU", capa: "https://i.ytimg.com/vi/92ac83sdbZU/oar1.jpg" },
         { marca: "Natural One", nicho: "gastronomia", novo: false, produto: "Suco de uva", video: "pF7tPb0dids", capa: "https://i.ytimg.com/vi/pF7tPb0dids/oardefault.jpg" },
         { marca: "Leão", nicho: "gastronomia", novo: false, produto: "Chá de infusão", video: "5NScq6MnT_M", capa: "https://i.ytimg.com/vi/5NScq6MnT_M/oar1.jpg" },
         { marca: "Unitermi", nicho: "casa", novo: false, produto: "Chaleira elétrica", video: "-PWv1B_oGqU", capa: "https://i.ytimg.com/vi/-PWv1B_oGqU/oar1.jpg" },
@@ -1343,10 +1393,10 @@ footer .rodape-local + .ano{ margin-top:12px; }
       ],
       filtros: [
         { chave: "todos", rotulo: "Todos" },
-        { chave: "moda", rotulo: "Moda", frase: "Looks e achados, do jeito que a gente usa de verdade." },
-        { chave: "bemestar", rotulo: "Saúde & bem-estar", frase: "Cuidar de si com leveza, no dia a dia." },
+                        { chave: "casa", rotulo: "Casa & Deco", frase: "Praticidade para a rotina da casa, da limpeza à cozinha." },
+{ chave: "bemestar", rotulo: "Saúde & bem-estar", frase: "Cuidar de si com leveza, no dia a dia." },
+{ chave: "moda", rotulo: "Moda", frase: "Looks e achados, do jeito que a gente usa de verdade." },
         { chave: "gastronomia", rotulo: "Gastronomia", frase: "Receitas, sucos e petiscos em qualquer cantinho." },
-        { chave: "casa", rotulo: "Casa & Deco", frase: "Praticidade para a rotina da casa, da limpeza à cozinha." },
         { chave: "beleza", rotulo: "Beleza", frase: "Beleza real, do jeito que eu uso e mostro na minha rotina." },
         { chave: "experiencias", rotulo: "Experiências", frase: "Momentos para viver, curtir e contar do começo ao fim." }
       ],
@@ -1408,6 +1458,7 @@ footer .rodape-local + .ano{ margin-top:12px; }
         { marca: "Aurora", nicho: "moda", novo: false, produto: "T-shirts", video: "MH7tBeV1RjA", capa: "https://i.ytimg.com/vi/MH7tBeV1RjA/oar2.jpg" },
         { marca: "Soldiers", nicho: "bemestar", novo: false, produto: "Creatine", video: "29DeDnda3C4", capa: "https://i.ytimg.com/vi/29DeDnda3C4/oar3.jpg" },
         { marca: "True Source", nicho: "bemestar", novo: false, produto: "Collagen", video: "34-Ib0X9jdY", capa: "https://i.ytimg.com/vi/34-Ib0X9jdY/oardefault.jpg" },
+        { marca: "Homeo Ervas", nicho: "bemestar", novo: false, produto: "Health can't wait", video: "92ac83sdbZU", capa: "https://i.ytimg.com/vi/92ac83sdbZU/oar1.jpg" },
         { marca: "Natural One", nicho: "gastronomia", novo: false, produto: "Grape juice", video: "pF7tPb0dids", capa: "https://i.ytimg.com/vi/pF7tPb0dids/oardefault.jpg" },
         { marca: "Leão", nicho: "gastronomia", novo: false, produto: "Infusion tea", video: "5NScq6MnT_M", capa: "https://i.ytimg.com/vi/5NScq6MnT_M/oar1.jpg" },
         { marca: "Unitermi", nicho: "casa", novo: false, produto: "Electric kettle", video: "-PWv1B_oGqU", capa: "https://i.ytimg.com/vi/-PWv1B_oGqU/oar1.jpg" },
@@ -1416,10 +1467,10 @@ footer .rodape-local + .ano{ margin-top:12px; }
       ],
       filtros: [
         { chave: "todos", rotulo: "All" },
-        { chave: "moda", rotulo: "Fashion", frase: "Looks and finds, the way people really wear them." },
-        { chave: "bemestar", rotulo: "Health & wellness", frase: "Taking care of yourself with ease, every day." },
+                        { chave: "casa", rotulo: "Home & Deco", frase: "Practical help for home routines, from cleaning to the kitchen." },
+{ chave: "bemestar", rotulo: "Health & wellness", frase: "Taking care of yourself with ease, every day." },
+{ chave: "moda", rotulo: "Fashion", frase: "Looks and finds, the way people really wear them." },
         { chave: "gastronomia", rotulo: "Gastronomy", frase: "Recipes, juices and snacks in every little corner." },
-        { chave: "casa", rotulo: "Home & Deco", frase: "Practical help for home routines, from cleaning to the kitchen." },
         { chave: "beleza", rotulo: "Beauty", frase: "Real beauty, the way I use it and show it in my routine." },
         { chave: "experiencias", rotulo: "Experiences", frase: "Moments to live, enjoy and tell, from start to finish." }
       ],
@@ -1463,7 +1514,7 @@ footer .rodape-local + .ano{ margin-top:12px; }
       nav_sobre: "Sobre", nav_destaques: "Destaques", nav_trabalhos: "Conteúdos",
       nav_servicos: "Serviços", nav_galeria: "Galeria", nav_processo: "Como funciona", nav_contato: "Contato",
       nav_toggle_aria: "Abrir menu",
-      hero_valor: "UGC que parece vida real, para marcas e negócios que querem vender com naturalidade.",
+      hero_valor: "UGC que parece <span class='destaque-azul'>vida real</span>, para marcas e negócios que querem vender com naturalidade.",
       hero_frase: "<span>Moda</span><span>Saúde &amp; bem-estar</span><span>Gastronomia</span><i class=\"quebra\"></i><span>Casa &amp; Deco</span><span>Beleza</span><span>Experiências</span>",
       hero_botao_falar: "Vamos conversar?", hero_botao_ver: "Ver os conteúdos", nav_cta: "Crie comigo",
       hero_num1_label: "anos em sets de gravação", hero_num2_label: "prazo de entrega (úteis)", hero_num3_label: "rodada de ajuste inclusa",
@@ -1528,7 +1579,7 @@ footer .rodape-local + .ano{ margin-top:12px; }
       nav_sobre: "About", nav_destaques: "Highlights", nav_trabalhos: "Content",
       nav_servicos: "Services", nav_galeria: "Gallery", nav_processo: "How it works", nav_contato: "Contact",
       nav_toggle_aria: "Open menu",
-      hero_valor: "UGC that feels like real life, for brands and businesses that want to sell naturally.",
+      hero_valor: "UGC that feels like <span class='destaque-azul'>real life</span>, for brands and businesses that want to sell naturally.",
       hero_frase: "<span>Fashion</span><span>Health &amp; wellness</span><span>Gastronomy</span><i class=\"quebra\"></i><span>Home &amp; Deco</span><span>Beauty</span><span>Experiences</span>",
       hero_botao_falar: "Let's talk?", hero_botao_ver: "See my content", nav_cta: "Create with me",
       hero_num1_label: "years on filming sets", hero_num2_label: "delivery time (business)", hero_num3_label: "round of revisions included",
