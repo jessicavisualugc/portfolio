@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="build" content="20261204-c">
+<meta name="build" content="20261204-d">
 <link rel="preconnect" href="https://www.youtube-nocookie.com">
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="dns-prefetch" href="https://www.google.com">
@@ -2271,7 +2271,7 @@ footer .rodape-local + .ano{ margin-top:12px; }
       const v = (id) => document.getElementById(id).value.trim();
       const projeto = v("campoMensagem"), email = v("campoEmail");
       const msg = idiomaAtual === "en"
-        ? `Hi Jessica! I am ${v("campoNome")}, from ${v("campoMarca")}. I saw your portfolio and would like to request a quote for UGC content.${projeto ? " What I need: " + projeto : ""}${email ? " My email: " + email : ""}`
+        ? `Hi Jéssica! I am ${v("campoNome")}, from ${v("campoMarca")}. I saw your portfolio and would like to request a quote for UGC content.${projeto ? " What I need: " + projeto : ""}${email ? " My email: " + email : ""}`
         : `Oi Jéssica! Sou ${v("campoNome")}, de ${v("campoMarca")}. Vi seu portfólio e gostaria de pedir um orçamento de conteúdo UGC.${projeto ? " O que preciso: " + projeto : ""}${email ? " Meu e-mail: " + email : ""}`;
       window.open(`${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
       confirmacao.classList.add("visivel");
@@ -2315,7 +2315,7 @@ footer .rodape-local + .ano{ margin-top:12px; }
       const v = (id) => document.getElementById(id).value.trim();
       const ideia = v("capturaProjeto");
       const msg = idiomaAtual === "en"
-        ? `Hi Jessica! I am ${v("capturaNome")}. I saw your portfolio and would like UGC content.${ideia ? " My idea: " + ideia : ""}`
+        ? `Hi Jéssica! I am ${v("capturaNome")}. I saw your portfolio and would like UGC content.${ideia ? " My idea: " + ideia : ""}`
         : `Oi Jéssica! Sou ${v("capturaNome")}. Vi seu portfólio e quero criar conteúdo UGC.${ideia ? " Minha ideia: " + ideia : ""}`;
       window.open(`${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
       conteudoModal.style.display = "none";
@@ -2343,7 +2343,7 @@ footer .rodape-local + .ano{ margin-top:12px; }
       botao: "Book my slot",
       fechar: "Close notice",
       aria: "Black Friday countdown",
-      msg: "Hi Jessica! I saw the Black Friday countdown on your portfolio and I would like UGC content for my brand."
+      msg: "Hi Jéssica! I saw the Black Friday countdown on your portfolio and I would like UGC content for my brand."
     }
   };
 
