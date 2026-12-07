@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="build" content="20261204-f">
+<meta name="build" content="20261205-a">
 <link rel="preconnect" href="https://www.youtube-nocookie.com">
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="dns-prefetch" href="https://www.google.com">
@@ -1157,6 +1157,7 @@ footer .rodape-local + .ano{ margin-top:12px; }
         <div class="lang-toggle" id="langToggle" role="group" aria-label="Idioma do site / Site language">
           <button type="button" class="lang-btn ativo" data-lang="pt" aria-pressed="true">PT</button>
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
         </div>
         <a class="nav-cta" href="#contato" data-i18n="nav_cta">Crie comigo</a>
         <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" data-i18n-aria="nav_toggle_aria" aria-label="Abrir menu">
@@ -1662,6 +1663,131 @@ footer .rodape-local + .ano{ margin-top:12px; }
     ]
   };
 
+  /* ==================== ESPAÑOL ==================== */
+  const PRODUTOS_ES = ["Chanclas", "Freidora de aire", "Tapioca", "Alcohol", "Camisetas", "Camisetas", "Creatina", "Colágeno", "La salud no espera", "Jugo de uva", "Té de infusión", "Hervidor eléctrico", "Fiber Mask", "Sandy Júnior"];
+  const DESTAQUES_ES = [
+    { titulo: "Video destacado 01", tema: "Gastronomía", contexto: "Contenido en formato reels que muestra el producto con autenticidad." },
+    { titulo: "Video destacado 02", tema: "Salud & bienestar", contexto: "Video corto pensado para rendir bien en campañas pagadas." },
+    { titulo: "Video destacado 03", tema: "Casa & Deco", contexto: "Contenido que muestra el producto en el día a día de la casa, con naturalidad." }
+  ];
+  conteudo.es = {
+    marcas: [ "Moda", "Salud & bienestar", "Gastronomía", "Casa & Deco", "Belleza", "Experiencias", "Unboxing", "Reels", "Fotos de producto", "Contenido para anuncios" ],
+    destaques: conteudo.pt.destaques.map((d, i) => Object.assign({}, d, DESTAQUES_ES[i])),
+    trabalhos: conteudo.pt.trabalhos.map((t, i) => Object.assign({}, t, { produto: PRODUTOS_ES[i] })),
+    filtros: [
+      { chave: "todos", rotulo: "Todos" },
+      { chave: "bemestar", rotulo: "Salud & bienestar", frase: "Cuidarte con ligereza, en el día a día." },
+      { chave: "casa", rotulo: "Casa & Deco", frase: "Practicidad para la rutina del hogar, desde la limpieza hasta la cocina." },
+      { chave: "moda", rotulo: "Moda", frase: "Looks y hallazgos, como la gente los usa de verdad." },
+      { chave: "gastronomia", rotulo: "Gastronomía", frase: "Recetas, jugos y bocadillos en cualquier rinconcito." },
+      { chave: "beleza", rotulo: "Belleza", frase: "Belleza real, como yo la uso y la muestro en mi rutina." },
+      { chave: "experiencias", rotulo: "Experiencias", frase: "Momentos para vivir, disfrutar y contar de principio a fin." }
+    ],
+    servicos: [
+      { titulo: "Video UGC", texto: "Un video natural y espontáneo para mostrar tu producto o negocio.", itens: ["Review (lo que opino)", "Unboxing (abriendo la caja)", "Producto en uso", "Tu negocio (grabo en el lugar)"] },
+      { titulo: "Para anuncios", texto: "Tu video listo para anunciar, con versiones distintas para que pruebes.", itens: ["Reels", "TikTok", "Shorts"] },
+      { titulo: "Fotos del producto", texto: "Imágenes de lo que vendes, para tu sitio web y tus redes.", itens: ["Primeros planos de los detalles", "Producto en la mano", "Escenas del día a día"] },
+      { titulo: "Paquete mensual", texto: "Videos y fotos todos los meses, armados junto contigo.", itens: ["Condiciones especiales", "Entregas acordadas", "*Prioridad en la agenda"] }
+    ],
+    metricas: [
+      { valor: 2, sufixo: "+", rotulo: "videos entregados" },
+      { valor: 2, sufixo: "+", rotulo: "marcas atendidas" },
+      { valor: 1000, formato: "mil", sufixo: "+", rotulo: "vistas acumuladas" }
+    ],
+    campanhas: [
+      { titulo: "Campaña 01", marca: "Marca 01", resultado: "[Describe aquí el resultado de esta campaña]" },
+      { titulo: "Campaña 02", marca: "Marca 02", resultado: "[Describe aquí el resultado de esta campaña]" },
+      { titulo: "Campaña 03", marca: "Marca 03", resultado: "[Describe aquí el resultado de esta campaña]" }
+    ],
+    depoimentos: [
+      { nome: "Cliente 01", empresa: "Empresa 01", texto: "[Pega aquí el testimonio de este cliente]" },
+      { nome: "Cliente 02", empresa: "Empresa 02", texto: "[Pega aquí el testimonio de este cliente]" },
+      { nome: "Cliente 03", empresa: "Empresa 03", texto: "[Pega aquí el testimonio de este cliente]" },
+      { nome: "Cliente 04", empresa: "Empresa 04", texto: "[Pega aquí el testimonio de este cliente]" }
+    ],
+    ui: {
+      novo: "Nuevo",
+      assistir: "Ver",
+      contratar: "Hablar con Jéss",
+      capaLegenda: "portada 9:16", produto: "Producto",
+      metricaLivre: "Espacio para la próxima métrica",
+      milUnidade: "mil",
+      whatsappTrabalho: (marca) => `¡Hola, Jéss! Vi el video de ${marca} en tu portafolio y me gustó. ¿Podemos conversar?`
+    }
+  };
+
+  textosEstaticos.es = {
+    nav_sobre: "Sobre mí", nav_destaques: "Destacados", nav_trabalhos: "Contenidos",
+    nav_servicos: "Servicios", nav_galeria: "Galería", nav_processo: "Cómo funciona", nav_contato: "Contacto",
+    nav_toggle_aria: "Abrir menú",
+    hero_valor: "UGC que parece <span class='destaque-azul'>vida real</span>, para marcas y negocios que quieren vender con naturalidad.",
+    hero_frase: "<span>Moda</span><span>Salud &amp; bienestar</span><span>Gastronomía</span><i class=\"quebra\"></i><span>Casa &amp; Deco</span><span>Belleza</span><span>Experiencias</span>",
+    hero_botao_falar: "¿Hablamos?", hero_botao_ver: "Ver mis contenidos", nav_cta: "Crea conmigo",
+    hero_num1_label: "años en sets de grabación", hero_num2_label: "plazo de entrega (negocios)", hero_num3_label: "ronda de ajustes incluida",
+    hero_foto_alt: "Jéssica Mendes, UGC Creator",
+    sobre_foto_alt: "Jéssica Mendes sonriendo",
+    servicos_foto_alt: "Jéssica Mendes organizando cajas de productos",
+    contato_foto_alt: "Jéssica Mendes sonriendo",
+    marcas_aria: "Lo que creo",
+    sobre_titulo: 'Sobre <span class="script">mí</span>',
+    sobre_etiqueta: "Sobre mí",
+    sobre_lead: "<span class='lead-l1'>¡Hola!</span><span class='lead-l2'>Soy <span class='letra-j'>J</span>éss!</span>",
+    sobre_p1: "Soy de Embu das Artes, en São Paulo, y desde hace más de <strong>10 años</strong> estoy en sets de grabación del audiovisual como <strong>maquilladora y productora</strong>. Hoy uso esa mirada para crear <strong>UGC que parece vida real</strong>: natural, bonito y sin exageraciones, mostrando el producto tal como aparece en el día a día.",
+    sobre_p2: "Grabo en casa y también en la <strong>chacra de mi familia</strong>, lo que me da escenarios distintos para cada producto. Si tienes una tienda o un espacio, también puedo <strong>grabar allí</strong>, mostrando tu negocio tal como es. Creo videos auténticos, de los que transmiten confianza y dan ganas de comprar.",
+    sobre_tag1: "Maquilladora y productora",
+    sobre_tag2: "São Paulo · Brasil",
+    sobre_tag3: "Casa y chacra",
+    promessa1: "Guion aprobado por ti antes de grabar",
+    promessa2: "Una ronda de ajustes incluida en el paquete",
+    promessa3: "Contenido listo en hasta 72 horas hábiles tras la aprobación",
+    sobre_cta: "Habla conmigo →",
+    ver_mais: "Ver más videos",
+    servicos_cta: "Pedir presupuesto →",
+    destaques_sub: "Videos que muestran mi forma de crear: natural, con cara de vida real.",
+    trabalhos_titulo: '¿Qué <span class="script">nicho</span> va contigo?',
+    trabalhos_sub: "Dale al play y mira el estilo de mis videos.",
+    trabalhos_nota: "Creaciones originales con productos reales.",
+    setas_ant: "Videos anteriores",
+    setas_prox: "Videos siguientes",
+    galeria_etiqueta: "Galería",
+    galeria_titulo: 'También creo <span class="script">fotos</span>',
+    galeria_sub: "Imágenes de productos y del día a día, con el mismo estilo natural de los videos.",
+    galeria_alt: "Foto de producto creada por Jéssica Mendes", galeria_alt_01: "Mujer tomando jugo de uva directamente de la botella, al aire libre", galeria_alt_02: "Mujer sonriente con una camiseta estampada y jeans, en una foto de look", galeria_alt_03: "Crepe de tapioca relleno en un plato, con el paquete de tapioca detrás", galeria_alt_04: "Mujer con protector solar en el rostro, sosteniendo el envase del producto", galeria_alt_05: "Productos para el cabello (leave-in, mascarilla y champú sólido) sobre una tela clara con espigas de trigo", galeria_alt_06: "Mujer sonriente sosteniendo productos para el cuidado de la piel y el cuerpo", galeria_alt_07: "Mujer sonriente con una camiseta blanca estampada y pantalón negro, en una foto de look", galeria_alt_08: "Mujer sonriente junto a un frasco de colágeno en polvo y un vaso de bebida rosada", galeria_alt_09: "Mujer oliendo un perfume con los ojos cerrados, con su reflejo en el espejo", galeria_alt_10: "Mujer sonriente mirando un paquete de creatina en polvo", galeria_alt_11: "Primer plano de una mujer mostrando anillos, collar y pendiente dorados", galeria_alt_12: "Productos de belleza naturales (bruma, gel-crema, mascarilla facial y discos de crochet) sobre una mesa soleada", galeria_alt_13: "Mujer frente al espejo del baño aplicándose crema en el rostro", galeria_alt_14: "Botella de jugo de uva y un vaso lleno sobre una encimera junto a una ventana", galeria_alt_15: "Mujer sonriente sosteniendo un frasco de cápsulas y un sobre de farmacia de manipulación",
+    filtros_aria: "Filtrar contenidos por nicho",
+    servicos_titulo: 'Cómo puedo <span class="script">ayudarte:</span>',
+    servicos_sub: "",
+    processo_titulo: 'Todo en <span class="script">4 pasos</span>',
+    processo_sub: "Un paso a paso simple para que sepas qué esperar.",
+    processo_foto_alt: "Retrato en blanco y negro de Jéssica Mendes",
+    subtitulo_campanhas: "Resultados de campañas",
+    subtitulo_depoimentos: "Testimonios",
+    contato_titulo: "¿Creamos algo <em>juntos</em>?",
+    contato_sub: "Cuéntame sobre tu marca, producto o negocio y lo que necesitas. Solo envía un WhatsApp o un correo, respondo en 24 h.",
+    label_nome: "Nombre", label_email: "Correo", label_mensagem: "Mensaje",
+    label_marca: "Marca / empresa", label_projeto_contato: "¿Qué necesitas?",
+    ph_projeto_contato: "Cuéntame sobre tu producto o negocio y el video que imaginas...",
+    botao_enviar: "Pedir presupuesto",
+    confirmacao: "¡Listo! Abrí WhatsApp con tu mensaje preparado. Solo envíalo y respondo en 24 h.",
+    footer_email: "Correo",
+    footer_ano: '© <span id="anoAtual"></span> Jéssica Mendes. Todos los derechos reservados.',
+    hero_local: "Embu das Artes, SP", footer_local: "Embu das Artes, São Paulo, Brasil",
+    captura_fechar_aria: "Cerrar",
+    captura_etiqueta: "¿Hablamos?",
+    captura_titulo: "¿Cuál es tu idea?",
+    captura_texto: "Cuéntame rápido lo que tienes en mente. Respondo en 24 h.",
+    captura_label_nome: "Tu nombre o marca", captura_label_projeto: "Tu idea (puede ser muy simple)", captura_ph_projeto: "Ej.: un video mostrando el producto en el día a día",
+    captura_botao: "Enviar por WhatsApp",
+    captura_obrigado_titulo: "¡Listo!",
+    captura_obrigado_texto: "Abrí WhatsApp con tu mensaje preparado. Solo envíalo y respondo en 24 h."
+  };
+
+  processo.es = [
+    { numero: "01", titulo: "Tú me cuentas", texto: "Sobre tu marca, producto o negocio, a quién le vendes y qué quieres mostrar." },
+    { numero: "02", titulo: "Yo escribo el guion", texto: "Una propuesta con tu estilo, para que la apruebes antes de que grabe." },
+    { numero: "03", titulo: "Grabo y edito", texto: "Tu producto, servicio o espacio, mostrado de forma natural." },
+    { numero: "04", titulo: "Recibes el video", texto: "Lo entrego en hasta 72 horas hábiles tras la aprobación, con una ronda de ajustes incluida." }
+  ];
+
   let idiomaAtual = "pt";
   let primeiraRenderizacao = true;
   const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1894,7 +2020,7 @@ footer .rodape-local + .ano{ margin-top:12px; }
       const b = document.createElement("button");
       b.type = "button";
       b.className = "palco-som";
-      b.textContent = idiomaAtual === "en" ? "🔊 Turn sound on" : "🔊 Ativar o som";
+      b.textContent = idiomaAtual === "es" ? "🔊 Activar el sonido" : idiomaAtual === "en" ? "🔊 Turn sound on" : "🔊 Ativar o som";
       b.addEventListener("click", () => { enviar("unMute"); enviar("setVolume", [100]); enviar("playVideo"); b.remove(); });
       palco.appendChild(b);
     }
@@ -2172,9 +2298,10 @@ footer .rodape-local + .ano{ margin-top:12px; }
       const k = el.getAttribute("data-i18n-ph");
       if(dic[k] !== undefined) el.setAttribute("placeholder", dic[k]);
     });
-    document.documentElement.lang = idiomaAtual === "pt" ? "pt-BR" : "en";
+    document.documentElement.lang = idiomaAtual === "pt" ? "pt-BR" : (idiomaAtual === "es" ? "es" : "en");
     document.title = idiomaAtual === "pt" ? "Jéssica Mendes | UGC Creator em São Paulo" : "Jéssica Mendes | UGC Creator in São Paulo";
     const metaDesc = document.querySelector('meta[name="description"]'); if(metaDesc) metaDesc.setAttribute("content", idiomaAtual === "pt" ? "UGC Creator em São Paulo: vídeos e fotos com jeito de vida real para marcas e negócios. Veja o portfólio e peça um orçamento." : "UGC Creator in São Paulo: real-life style videos and photos for brands and businesses. See the portfolio and request a quote.");
+    if(idiomaAtual === "es"){ document.title = "Jéssica Mendes | UGC Creator en São Paulo"; if(metaDesc) metaDesc.setAttribute("content", "UGC Creator en São Paulo: videos y fotos con aire de vida real para marcas y negocios. Mira el portafolio y pide un presupuesto."); }
   }
 
   function atualizarBotoesIdioma(){
@@ -2270,7 +2397,9 @@ footer .rodape-local + .ano{ margin-top:12px; }
       // O formulario nao tem servidor: monta a mensagem e abre o WhatsApp da Jess com tudo preenchido.
       const v = (id) => document.getElementById(id).value.trim();
       const projeto = v("campoMensagem"), email = v("campoEmail");
-      const msg = idiomaAtual === "en"
+      const msg = idiomaAtual === "es"
+        ? `¡Hola Jéssica! Soy ${v("campoNome")}, de ${v("campoMarca")}. Vi tu portafolio y me gustará pedir un presupuesto de contenido UGC.${projeto ? " Lo que necesito: " + projeto : ""}${email ? " Mi correo: " + email : ""}`
+        : idiomaAtual === "en"
         ? `Hi Jéssica! I am ${v("campoNome")}, from ${v("campoMarca")}. I saw your portfolio and would like to request a quote for UGC content.${projeto ? " What I need: " + projeto : ""}${email ? " My email: " + email : ""}`
         : `Oi Jéssica! Sou ${v("campoNome")}, de ${v("campoMarca")}. Vi seu portfólio e gostaria de pedir um orçamento de conteúdo UGC.${projeto ? " O que preciso: " + projeto : ""}${email ? " Meu e-mail: " + email : ""}`;
       window.open(`${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
@@ -2314,7 +2443,9 @@ footer .rodape-local + .ano{ margin-top:12px; }
       if(!form.checkValidity()){ form.reportValidity(); return; }
       const v = (id) => document.getElementById(id).value.trim();
       const ideia = v("capturaProjeto");
-      const msg = idiomaAtual === "en"
+      const msg = idiomaAtual === "es"
+        ? `¡Hola Jéssica! Soy ${v("capturaNome")}. Vi tu portafolio y me gustará crear contenido UGC.${ideia ? " Mi idea: " + ideia : ""}`
+        : idiomaAtual === "en"
         ? `Hi Jéssica! I am ${v("capturaNome")}. I saw your portfolio and would like UGC content.${ideia ? " My idea: " + ideia : ""}`
         : `Oi Jéssica! Sou ${v("capturaNome")}. Vi seu portfólio e quero criar conteúdo UGC.${ideia ? " Minha ideia: " + ideia : ""}`;
       window.open(`${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
@@ -2345,6 +2476,16 @@ footer .rodape-local + .ano{ margin-top:12px; }
       aria: "Black Friday countdown",
       msg: "Hi Jéssica! I saw the Black Friday countdown on your portfolio and I would like UGC content for my brand."
     }
+  };
+
+  textosBF.es = {
+    selo: "Black Friday",
+    dias: (n) => n === 0 ? "<strong>¡Es hoy!</strong>" : (n === 1 ? "Falta <strong>1</strong> día" : `Faltan <strong>${n}</strong> días`),
+    texto: (n) => n === 0 ? "Aún hay tiempo para que tu marca aparezca. Escríbeme ahora." : "Asegura tus videos UGC a tiempo para vender más.",
+    botao: "Reservar agenda",
+    fechar: "Cerrar aviso",
+    aria: "Cuenta regresiva para el Black Friday",
+    msg: "¡Hola Jéssica! Vi la cuenta del Black Friday en tu portafolio y quiero contenido UGC para mi marca."
   };
 
   // Black Friday = quarta sexta-feira de novembro.
